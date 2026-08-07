@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task Manager</title>
+    <style>
+      :root {
+        color-scheme: dark;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #18181b;
+        color: #f4f4f5;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+
+      .card {
+        background: #27272a;
+        border-radius: 16px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      }
+
+      form {
+        display: grid;
+        gap: 12px;
+      }
+
+      input, textarea, button {
+        width: 100%;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 10px;
+        font-size: 16px;
+      }
+
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+
+      button {
+        cursor: pointer;
+        background: #f4f4f5;
+        color: #18181b;
+        font-weight: 700;
+      }
+
+      .task-list {
+        margin-top: 20px;
+        display: grid;
+        gap: 12px;
+      }
+
+      .task-item {
+        background: #3f3f46;
+        padding: 14px;
+        border-radius: 12px;
+      }
+
+      .task-item h3 {
+        margin: 0 0 8px;
+      }
+
+      .task-item p {
+        margin: 0;
+        color: #d4d4d8;
+      }
+
+      .empty {
+        text-align: center;
+        color: #a1a1aa;
+        padding: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Task Manager</h1>
+        <p>This GitHub Pages version uses your browser storage so the page can load without a Node.js server.</p>
+
+        <form id="task-form">
+          <input id="title" name="title" placeholder="Task title" required />
+          <textarea id="details" name="details" placeholder="Task details"></textarea>
+          <button type="submit">Save task</button>
+        </form>
+
+        <div id="task-list" class="task-list"></div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById('task-form');
+      const taskList = document.getElementById('task-list');
+      const storageKey = 'github-pages-tasks';
+
+      function loadTasks() {
+        try {
+          return JSON.parse(localStorage.getItem(storageKey) || '[]');
+        } catch {
+          return [];
+        }
+      }
+
+      function saveTasks(tasks) {
+        localStorage.setItem(storageKey, JSON.stringify(tasks));
+      }
+
+      function renderTasks() {
+        const tasks = loadTasks();
+        if (!tasks.length) {
+          taskList.innerHTML = '<div class="empty">No tasks yet.</div>';
+          return;
+        }
+
+        taskList.innerHTML = tasks
+          .map(
+            (task) => `
+              <div class="task-item">
+                <h3>${task.title}</h3>
+                <p>${task.details || 'No details provided.'}</p>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const title = document.getElementById('title').value.trim();
+        const details = document.getElementById('details').value.trim();
+
+        if (!title) {
+          return;
+        }
+
+        const tasks = loadTasks();
+        tasks.unshift({ title, details });
+        saveTasks(tasks);
+        form.reset();
+        renderTasks();
+      });
+
+      renderTasks();
+    </script>
+  </body>
+</html>
