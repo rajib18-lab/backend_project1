@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div class="main w-full min-h-screen bg-zinc-900">
+        <div class="form p-10  text-white">
+            <form action="/create" method="post">
+                <input class="block px-5 w-full rounded-lg outline-none h-10  py-3"  type="text" placeholder="Title Goes Here..." name="title">
+                <textarea class="block px-5 w-full rounded-lg outline-none h-50 mt-5 py-3 resize-none " placeholder="write task details here..." name="details"></textarea>
+                <input class="rounded-lg mt-3 bg-zinc-300 px-4 py-2  text-xl" type="submit" value="Create Task">
+            </form>
+        </div>
+        <hr>
+        <div class="tasks flex flex-wrap gap-5 p-10">
+            <% if(files.length > 0){ %>
+            <% files.forEach(function(val){ %>
+                 <div class="w-80 bg-zinc-200 rounded-md px-4 py-2">
+                <h1 class="text-xl"><%= val.replace('.txt', '') %></h1>
+                <p class="mt-2 text-sm text-zinc-600">Saved as <%= val %></p>
+            </div>
+            <% }) %>
+            <% }else{ %>
+                 <h3 class="text-zinc-400 text-5xl font-bold">NO Task Yet....</h3>
+                <% } %>
+
+           
+        </div>
+    </div>
+</body> 
+</html>
