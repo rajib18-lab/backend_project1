@@ -24,6 +24,67 @@ app.get('/', function(req, res) {
     });
 });
 
+app.get('/file/:filename', function(req, res) {
+    const filePath = path.join(filesDir, req.params.filename);
+
+    fs.readFile(filePath, 'utf-8', function(err, filedata) {
+        if (err) {
+            console.error(err);
+            return res.status(404).send('Task not found');
+        }
+
+        res.render('show', { filename: req.params.filename, filedata: filedata });
+    });
+});
+
+app.get('/edit/:filename', function(req, res) {
+    const filePath = path.join(filesDir, req.params.filename);
+
+    fs.readFile(filePath, 'utf-8', function(err, filedata) {
+        if (err) {
+            console.error(err);
+            return res.status(404).send('Task not found');
+        }
+
+        res.render('edit', {
+            filename: req.params.filename,
+            filedata: filedata
+        });
+    });
+});
+
+app.post('/update/:filename', function(req, res) {
+    const oldFileName = req.params.filename;
+    const oldPath = path.join(filesDir, oldFileName);
+    const title = req.body.title?.trim();
+
+    if (!title) {
+        return res.redirect('/');
+    }
+
+    const newFileName = `${title.split(/\s+/).join('')}.txt`;
+    const newPath = path.join(filesDir, newFileName);
+    const details = req.body.details || '';
+
+    fs.writeFile(newPath, details, function(err) {
+        if (err) {
+            console.error(err);
+            return res.status(500).send('Unable to update task');
+        }
+
+        if (oldFileName !== newFileName) {
+            fs.unlink(oldPath, function(unlinkErr) {
+                if (unlinkErr) {
+                    console.error(unlinkErr);
+                }
+                res.redirect('/');
+            });
+        } else {
+            res.redirect('/');
+        }
+    });
+});
+
 app.post(['/','/create'], function(req, res) {
     const title = req.body.title?.trim();
 

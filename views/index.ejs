@@ -21,7 +21,10 @@
             <% files.forEach(function(val){ %>
                  <div class="w-80 bg-zinc-200 rounded-md px-4 py-2">
                 <h1 class="text-xl"><%= val.replace('.txt', '') %></h1>
-                <p class="mt-2 text-sm text-zinc-600">Saved as <%= val %></p>
+                <div class="flex mt-3 items-centre justify-between">
+                    <a href="/file/<%= val %>" class="text-sm text-blue-600 inline-block">Read more</a>
+                <a href="/edit/<%= val %>" class=" text-sm text-red-600 inline-block">Edit</a>
+                </div>
             </div>
             <% }) %>
             <% }else{ %>
